@@ -1,0 +1,50 @@
+### Define a variável de host.
+# Mude para http://localhost:PORTA se você não estiver rodando com HTTPS
+@host = http://localhost:5151
+
+###
+# @name TesteSucesso
+# Testa a geração padrão de hashtags (Critério de Aceitação)
+POST {{host}}/hashtags
+Content-Type: application/json
+
+{
+  "text": "O .NET 8 introduziu novas funcionalidades para Minimal APIs, tornando-as mais poderosas. A integração com Ollama para IA local é fascinante.",
+  "count": 5,
+  "model": "llama3.2:3b"
+}
+
+###
+# @name TesteDefaultCount
+# Testa o critério de aceitação: "não quebra quando count não vem (usa padrão = 10)"
+POST {{host}}/hashtags
+Content-Type: application/json
+
+{
+  "text": "ASP.NET Core é um framework web moderno, rápido e multiplataforma para construir aplicações na nuvem.",
+  "model": "llama3.2:3b"
+}
+
+###
+# @name TesteErroBadRequest
+# Testa o critério de aceitação: "Em caso de erro, retorna 400" (Ex: 'text' vazio)
+POST {{host}}/hashtags
+Content-Type: application/json
+
+{
+  "text": "",
+  "count": 5,
+  "model": "llama3.2:3b"
+}
+
+###
+# @name TesteErroModeloInvalido
+# Testa o critério de aceitação: "Em caso de erro, retorna 400" (Ex: 'model' vazio)
+POST {{host}}/hashtags
+Content-Type: application/json
+
+{
+  "text": "Testando um erro de modelo.",
+  "count": 5,
+  "model": ""
+}
