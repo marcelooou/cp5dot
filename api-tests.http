@@ -1,15 +1,14 @@
 ### Define a variável de host.
-# Mude para http://localhost:PORTA se você não estiver rodando com HTTPS
 @host = http://localhost:5151
 
 ###
 # @name TesteSucesso
-# Testa a geração padrão de hashtags (Critério de Aceitação)
+# Testa a geração padrão de hashtags 
 POST {{host}}/hashtags
 Content-Type: application/json
 
 {
-  "text": "O .NET 8 introduziu novas funcionalidades para Minimal APIs, tornando-as mais poderosas. A integração com Ollama para IA local é fascinante.",
+  "text": "A arquitetura Serverless com .NET 8 e a computação neural distribuída estão redefinindo o futuro do desenvolvimento de software.",
   "count": 5,
   "model": "llama3.2:3b"
 }
@@ -21,7 +20,7 @@ POST {{host}}/hashtags
 Content-Type: application/json
 
 {
-  "text": "ASP.NET Core é um framework web moderno, rápido e multiplataforma para construir aplicações na nuvem.",
+  "text": "O ecossistema .NET Core é líder em desempenho, oferecendo soluções escaláveis e seguras para qualquer plataforma cloud.",
   "model": "llama3.2:3b"
 }
 

@@ -1,3 +1,4 @@
+# Marcelo Siqueira Bonfim, RM558254
 # 🧠 Hashtag Generator API (.NET 8 + Ollama)
 
 Este projeto é uma **Minimal API** em **.NET 8** que gera hashtags relevantes a partir de um texto, consumindo um **modelo de linguagem local (LLM)** através da API REST do **Ollama**.
@@ -14,13 +15,9 @@ O foco principal é demonstrar uma integração **robusta e limpa**, usando **Ht
 
 ---
 
-## ⚙️ Guia de Execução Rápida
+## ⚙️ Guia 
 
-Siga este guia passo a passo para rodar e testar o projeto em poucos minutos.
-
-### 🧩 Passo 1: Instalar os Pré-requisitos
-
-Você precisará ter instalados:
+### 🧩 Passo 1
 
 1. [.NET 8 SDK](https://dotnet.microsoft.com/download)
 2. [Ollama](https://ollama.ai/)
@@ -53,7 +50,7 @@ ollama pull llama3.2:3b
 
 **Clonar o Repositório:**  
 ```bash
-git clone https://seu-repositorio-aqui.com/HashtagGeneratorApi.git
+git clone https://github.com/marcelooou/CP5dotnet
 cd HashtagGeneratorApi
 ```
 
@@ -88,30 +85,4 @@ No topo do arquivo, altere a variável `@host` para a URL anotada no passo anter
 Clique em **Send Request** acima do teste `# @name TesteSucesso`.  
 Você verá a resposta **HTTP/1.1 200 OK** com o JSON contendo suas hashtags geradas.
 
----
 
-## 🧩 Solução de Problemas (Troubleshooting)
-
-### ❌ ERRO: Connection refused (localhost:11434)
-**Causa:** A API .NET não conseguiu se conectar ao Ollama.  
-**Solução:** Execute `ollama serve` novamente ou abra o app Ollama no Mac.
-
----
-
-### ❌ ERRO: zsh: command not found: ollama
-**Causa:** Ollama não instalado ou não encontrado no PATH.  
-**Solução:** Reinstale o Ollama e reinicie o terminal.
-
----
-
-### ❌ ERRO: HTTP/1.1 400 Bad Request
-**Causa:** Modelo não encontrado ou texto vazio.  
-**Solução:** Certifique-se de que executou:
-```bash
-ollama pull llama3.2:3b
-```
-E verifique o console do `dotnet run` para mensagens detalhadas.
-
----
-
-💡 *Desenvolvido para demonstrar integração entre .NET 8 e LLMs locais via Ollama.*
